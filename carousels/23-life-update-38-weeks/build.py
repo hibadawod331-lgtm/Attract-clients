@@ -29,7 +29,7 @@ S = [
         "خصوصا انو الامومة تجربة جديدة كليا بالنسبة الي"]),
     ("p6_n.jpg", "center 85%", ["انا وزوجي تقريبا كل يوم منطلع منتمشى نجيب قهوة او ناكل شي برا واحيانا منطلع بس نغير جو",
         "<b>وحاسة انو هالفترة الها طعم خاص وعم نستمتع فيها كتير قبل ما تتغير كل تفاصيل حياتنا ❤️😆</b>"]),
-    ("p7_n.jpg", "center 40%", ["<b>باختصار</b>",
+    ("p7_n.jpg", "center 92%", ["<b>باختصار</b>",
         "في كتير اشياء بدي حققها بالسنة الجاية وافكار متحمسة اشتغل عليها",
         "عم استنى بنتي ونحضر لحياة جديدة 🤍",
         "<b>متحمسة اعرف كيف رح يكون هالفصل من حياتي</b>"]),
@@ -39,7 +39,7 @@ html = [f'''<section class="slide cov"><img class="bg" src="p1_n.jpg" style="obj
 <div class="txt cover"><div class="lu">Life update</div><p>{clean("صرت بالاسبوع الـ 38 من الحمل")}</p><p class="sm">{clean("اول طفل ومرحلة جديدة كليا بحياتي 🍼👩🏻‍💻🎬")}</p></div>{FOOT}{ARROW}</section>''']
 for k, (img, pos, ps) in enumerate(S):
     body = "".join(f"<p>{clean(p)}</p>" for p in ps)
-    cls = "slide"
+    cls = "slide last" if img == "p7_n.jpg" else "slide"
     html.append(f'<section class="{cls}"><img class="bg" src="{img}" style="object-position:{pos}"><div class="shade"></div><div class="txt">{body}</div>{FOOT}{ARROW if k < len(S)-1 else ""}</section>')
 
 css = f'''@font-face{{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic-700.woff2)}}@font-face{{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic-latin-700.woff2);unicode-range:U+0000-00FF}}
@@ -60,6 +60,7 @@ css = f'''@font-face{{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic
 .foot img{{width:104px;height:104px;border-radius:50%;border:3px solid #333}}
 .foot div{{display:flex;flex-direction:column;text-align:left}}.foot b{{font-weight:700;font-size:40px}}.foot span{{font-weight:500;font-size:30px;color:#ddd}}
 .cov .txt{{top:50%;bottom:auto;left:60px;right:60px;transform:translateY(-50%);text-align:center;gap:10px;text-shadow:0 3px 14px rgba(0,0,0,.85),0 0 40px rgba(0,0,0,.6)}}.cov .shade{{top:0;bottom:0;height:100%;background:radial-gradient(ellipse 75% 22% at 50% 50%,rgba(0,0,0,.55),transparent)}}.cov .lu{{font-size:96px!important;text-align:center}}.cov p{{font-size:50px!important}}.cov p.sm{{font-size:36px!important}}
+.last .shade{{height:48%;background:linear-gradient(transparent,rgba(0,0,0,.5) 40%,rgba(0,0,0,.75))}}.last .txt{{bottom:70px;gap:14px}}.last .txt p{{font-size:40px}}
 .top .shade{{top:0;bottom:auto;height:60%;background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.55) 60%,transparent)}}
 .top .txt{{top:90px;bottom:auto}}
 .top .foot,.top .swipe{{filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}}
